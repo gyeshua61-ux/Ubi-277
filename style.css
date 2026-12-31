@@ -124,3 +124,11 @@ h1, .world-copy h2 { margin: 0; font-weight: 900; font-size: clamp(43px, 5.5vw, 
 }
 @media (max-width: 390px) { .scene { padding-left: 17px; padding-right: 17px; }.button-row { gap: 8px; }.button-row .glass-button { padding: 0 13px; font-size: 8px; }.avatar-stage { min-height: 300px; }.avatar-image { height: 250px; }.avatar-frame-large .avatar-image { height: 275px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Avatar completo y centrado en las dos tarjetas rosadas */
+.avatar-frame .avatar-image {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
