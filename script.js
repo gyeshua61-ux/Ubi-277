@@ -480,3 +480,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 createSparkles();
+// Usar la imagen y el audio subidos sin carpeta.
+document.querySelectorAll('.avatar-image, .mini-avatar-image').forEach((img) => {
+  img.src = 'avatar-reference.jpg';
+});
+fireworksAudio.src = 'fireworks-effects.mp3';
