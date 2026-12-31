@@ -5,7 +5,7 @@ const CONFIG = {
   playerName: 'jugadora especial',
   year: '2027',
   musicVolume: 0.09,        // Música de fondo: 9 %
-  fireworksVolume: 0.11     // Audio de fuegos: 11 %, bajo y claro
+  fireworksVolume: 0.8      // El MP3 ya viene suave; pon 0.4 para bajarlo más
 };
 
 const scenes = [
@@ -235,7 +235,7 @@ function explodeRocket(rocket) {
       life: 20 + Math.random() * 16,
       maxLife: 36,
       size: 1.2 + Math.random() * 1.5,
-            gravity: 0.008,
+      gravity: 0.008,
       drag: 0.96,
       palette: { main: '#ffffff', glow: '#fff4e6' },
       twinkle: false
@@ -251,7 +251,6 @@ function startFireworksAnimation() {
   lastFireworkTime = performance.now();
   fireworksFrame = requestAnimationFrame(animateFireworks);
 }
-
 function animateFireworks(now) {
   if (!fireworksActive || !fireworkCtx) return;
   const ctx = fireworkCtx;
@@ -340,34 +339,43 @@ const fireworkImpactPositions = [
   { x: 0.84, y: 0.30 }, { x: 0.16, y: 0.22 },
   { x: 0.60, y: 0.18 }, { x: 0.36, y: 0.32 }
 ];
-let fireworksCueTimers = [];
+let fireworksSyncFrame = 0;
 
+// Al volver a empezar: para el show y su sonido.
 function clearFireworkImpactCues() {
-  fireworksCueTimers.forEach((timer) => window.clearTimeout(timer));
-  fireworksCueTimers = [];
+  cancelAnimationFrame(fireworksSyncFrame);
+  fireworksAudio.pause();
+  if (activeMusic && !activeMusic.paused) fadeAudio(activeMusic, CONFIG.musicVolume, 700);
 }
 
 function startFireworksShow() {
-  clearFireworkImpactCues();
-  if (fireworksShowTimer) {
-    window.clearInterval(fireworksShowTimer);
-    fireworksShowTimer = null;
-  }
-  if (!canvasWidth || !canvasHeight) resizeFireworksCanvas();
+  cancelAnimationFrame(fireworksSyncFrame);
+  resizeFireworksCanvas(); // para que se vea el primer estallido
+  const startedAt = performance.now();
+  let next = 0;
 
-  fireworkImpactCues.forEach((time, index) => {
-    const timer = window.setTimeout(() => {
-      if (activeScene !== 2) return;
-      const position = fireworkImpactPositions[index];
+  const sync = () => {
+    if (activeScene !== 2) {
+      fireworksAudio.pause();
+      return;
+    }
+    // El reloj es el audio; si no suena, los fuegos salen igual.
+    const waited = (performance.now() - startedAt) / 1000;
+    const time = fireworksAudio.currentTime || Math.max(0, waited - 1.5);
+
+    while (next < fireworkImpactCues.length && time >= fireworkImpactCues[next]) {
+      const spot = fireworkImpactPositions[next];
       explodeRocket({
-        x: canvasWidth * position.x,
-        y: canvasHeight * position.y,
-        palette: fireworkPalette[index % fireworkPalette.length]
+        x: canvasWidth * spot.x,
+        y: canvasHeight * spot.y,
+        palette: fireworkPalette[next % fireworkPalette.length]
       });
-      if (!fireworksActive) startFireworksAnimation();
-    }, time * 1000);
-    fireworksCueTimers.push(timer);
-  });
+      startFireworksAnimation();
+      next += 1;
+    }
+    if (next < fireworkImpactCues.length) fireworksSyncFrame = requestAnimationFrame(sync);
+  };
+  sync();
 }
 
 window.addEventListener('resize', resizeFireworksCanvas, { passive: true });
