@@ -1,503 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#211b37">
-  <meta name="description" content="Una pequeña aventura de Año Nuevo inspirada en Roblox, creada para una jugadora especial.">
-
-  <title>Una misión especial · 2027</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=20261231fix2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Player Special · 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--texto:#fdf7ff;--suave:#cdbbd9;--rosa:#f8b8de;--lila:#cbbcff;--verde:#8ff0b6;--vidrio:rgba(255,255,255,.09);--borde:rgba(255,255,255,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;background:#251e3c;color:var(--texto);font-family:"DM Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 42% at 55% 30%,#a06a9a,transparent),radial-gradient(60% 35% at 0 75%,#57325a,transparent),radial-gradient(80% 45% at 80% 100%,#463a72,transparent)}
+header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.logo{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--borde);border-radius:8px;background:var(--vidrio)}
+.marca{font:800 12px Nunito,sans-serif;letter-spacing:.24em}
+.marca span{color:#d9b6ee}
+.punto{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 10px var(--verde)}
+header .punto{margin:0 12px 0 auto}
+.anio{border:1px solid var(--borde);border-radius:99px;padding:6px 12px;font-size:9px;font-weight:700;letter-spacing:.2em}
+  main{max-width:440px;margin:0 auto;padding:18px 20px 40px}
+.escena{position:relative;display:flex;justify-content:center;padding:4px 0 28px}
+.escena::before,.escena::after{content:"";position:absolute;top:50%;left:50%;width:104%;height:30%;border:1px solid rgba(255,255,255,.1);border-radius:50%;transform:translate(-50%,-50%)}
+.escena::after{width:88%;height:25%}
+.tarjeta{position:relative;width:min(68%,260px);padding:12px;border:1px solid var(--borde);border-radius:22px;background:var(--vidrio);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 20px 40px rgba(20,10,40,.25);transform:rotate(1.2deg)}
+.fila{display:flex;justify-content:space-between;padding:2px 4px;font-size:9px;font-weight:700;letter-spacing:.14em}
+.marco{aspect-ratio:3/4;margin:9px 0;border:1px solid rgba(255,255,255,.2);border-radius:15px;overflow:hidden;background:radial-gradient(circle at 50% 55%,rgba(255,220,245,.3),transparent 70%)}
+.marco img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px 4px 4px;filter:drop-shadow(0 8px 10px rgba(35,15,55,.45))}
+.estado{justify-content:flex-start;align-items:center;gap:8px}
+.chip{position:absolute;z-index:1;padding:11px 15px;border:1px solid var(--borde);border-radius:99px;background:rgba(160,125,175,.4);backdrop-filter:blur(8px);font:800 11px Nunito,sans-serif}
+.ai{top:10%;left:0}.ad{top:14%;right:0}.bi{bottom:18%;left:0}.bd{bottom:14%;right:0}
+  .aviso,.kicker{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.aviso::before{content:"";display:inline-block;width:22px;height:1px;margin-right:10px;vertical-align:middle;background:var(--rosa)}
+.kicker{margin:18px 0 10px;opacity:.85}
+.kicker span{text-transform:none}
+h1{font:900 clamp(36px,11.4vw,50px)/1.04 Nunito,sans-serif;letter-spacing:-.04em}
+h1 span{background:linear-gradient(90deg,var(--rosa),var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:18px 0;font-size:13.5px;line-height:1.9;color:#ded0e8}
+.nota{margin-bottom:22px;font-size:12px;color:var(--suave)}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 20px;border:1px solid var(--borde);border-radius:99px;background:var(--vidrio);box-shadow:inset 0 1px 2px rgba(255,255,255,.3);color:var(--texto);font:700 10.5px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.principal{background:linear-gradient(110deg,rgba(190,120,175,.65),rgba(105,90,165,.65))}
+.btn:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+.pie{margin-top:12px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#a393b6}
+.logro,.sorpresa{border:1px solid var(--borde);border-radius:18px;background:var(--vidrio)}
+.logro{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:12px 14px;font-size:11px;line-height:1.5;color:var(--suave)}
+.logro strong{display:block;font-size:9px;letter-spacing:.18em;color:var(--texto)}
+.logro .copa{font-size:22px}
+.logro .ok{margin-left:auto;font-size:20px;color:var(--verde)}
+.sorpresa{margin-top:16px;padding:18px;text-align:center;font:800 16px/1.5 Nunito,sans-serif}
+[hidden]{display:none!important}
+.brillo{position:fixed;z-index:-1;pointer-events:none;color:#fbe6ff;animation:titila 4s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.9;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.brillo{animation:none;opacity:.4}}
+</style>
 </head>
-
 <body>
+<header>
+  <div class="logo">✦</div>
+  <div class="marca">PLAYER<span>_SPECIAL</span></div>
+  <i class="punto"></i>
+  <div class="anio">2027</div>
+</header>
 
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <div id="sparkleField" class="sparkle-field" aria-hidden="true"></div>
-
-  <!-- CABECERA -->
-  <header class="topbar">
-
-    <a class="brand" href="#inicio" aria-label="Inicio">
-      <span class="brand-mark">✦</span>
-      <span>PLAYER<span class="brand-light">_SPECIAL</span></span>
-    </a>
-
-    <div class="topbar-right">
-      <span class="online-dot"></span>
-      <span class="online-label">SERVIDOR ONLINE</span>
-      <span class="year-chip" data-year>2027</span>
+<main>
+  <!-- PANTALLA 1 -->
+  <section id="inicio">
+    <div class="escena">
+      <div class="tarjeta">
+        <div class="fila"><span>PLAYER PROFILE</span><span>✧ 01</span></div>
+        <div class="marco"><img src="avatar.webp" alt="Avatar de Roblox de cabello rubio y atuendo rosa y blanco"></div>
+        <div class="fila estado"><i class="punto"></i>JUGADORA DETECTADA</div>
+      </div>
+      <div class="chip ad">♡ cute level: 999</div>
+      <div class="chip bi">✦ rare avatar</div>
     </div>
-
-  </header>
-
-  <main>
-
-    <!-- =================================== -->
-    <!-- ESCENA 1: BIENVENIDA                -->
-    <!-- =================================== -->
-
-    <section class="scene scene-active" id="sceneWelcome" aria-labelledby="welcomeTitle">
-
-      <div class="scene-grid welcome-grid">
-
-        <div class="copy-block">
-
-          <p class="eyebrow">
-            <span class="eyebrow-line"></span>
-            UNA NUEVA PARTIDA ESTÁ POR COMENZAR
-          </p>
-
-          <p class="tiny-label">NOTIFICACIÓN DEL SISTEMA · #001</p>
-
-          <h1 id="welcomeTitle">
-            Se ha encontrado<br>
-            una <span class="gradient-text">jugadora</span><br>
-            especial.
-          </h1>
-
-          <p class="lead">
-            Hay un pequeño mundo preparado para ti.
-            No necesitas experiencia… solo entrar y dejarte sorprender.
-          </p>
-
-          <div class="welcome-meta">
-            <span class="meta-icon">♡</span>
-            <span>Una aventura corta, hecha con cariño.</span>
-          </div>
-
-          <button class="glass-button primary-button" id="playButton">
-            <span class="button-symbol">▶</span>
-            <span>ENTRAR AL JUEGO</span>
-            <span class="button-arrow">↗</span>
-          </button>
-
-          <p class="microcopy">PULSA PARA INICIAR TU EXPERIENCIA</p>
-
-        </div>
-
-        <!-- AVATAR ESCENA 1 -->
-
-        <div class="avatar-stage welcome-avatar-stage">
-
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-
-          <div class="orbit-dot dot-a"></div>
-          <div class="orbit-dot dot-b"></div>
-
-          <div class="avatar-glow"></div>
-
-          <div class="avatar-frame">
-
-            <div class="frame-topline">
-              <span>PLAYER PROFILE</span>
-              <span>✧ 01</span>
-            </div>
-
-            <img
-              class="avatar-image"
-              src="assets/avatar-reference.webp"
-              alt="Avatar de Roblox de cabello rubio y atuendo rosa y blanco"
-            >
-
-            <div class="frame-bottomline">
-              <span class="mini-online"></span>
-              JUGADORA DETECTADA
-            </div>
-
-          </div>
-
-          <div class="float-tag tag-top">
-            <span>♡</span> cute level: 999
-          </div>
-
-          <div class="float-tag tag-bottom">
-            <span>✦</span> rare avatar
-          </div>
-
-          <span class="star star-one">✧</span>
-          <span class="star star-two">✦</span>
-          <span class="star star-three">✧</span>
-
-        </div>
-
+    <p class="aviso">Una nueva partida está por comenzar</p>
+    <p class="kicker">Notificación del sistema · #001</p>
+    <h1>Se ha encontrado una <span>jugadora</span> especial.</h1>
+    <p class="desc">Hay un pequeño mundo preparado para ti. No necesitas experiencia... solo entrar y dejarte sorprender.</p>
+    <p class="nota">♡ &nbsp;Una aventura corta, hecha con cariño.</p>
+    <button class="btn principal" id="entrar">▶ Entrar al juego ↗</button>
+    <p class="pie">Pulsa para iniciar tu experiencia</p>
+  </section>
+    <!-- PANTALLA 2 -->
+  <section id="llegada" hidden>
+    <div class="escena">
+      <div class="tarjeta">
+        <div class="fila"><span>AVATAR SPOTTED</span><span>♡ 2027</span></div>
+        <div class="marco"><img src="avatar.webp" alt="Avatar de Roblox de cabello rubio y atuendo rosa y blanco"></div>
+        <div class="fila estado"><i class="punto"></i>EN SU ELEMENTO</div>
       </div>
-
-      <div class="scene-footer">
-        <span>01 / 03</span>
-        <span class="footer-track"><i style="width:33%"></i></span>
-        <span>WARM UP</span>
-      </div>
-
-    </section>
-
-
-    <!-- =================================== -->
-    <!-- ESCENA 2: AVATAR Y SORPRESA         -->
-    <!-- =================================== -->
-
-    <section class="scene" id="sceneWorld" aria-labelledby="worldTitle" aria-hidden="true">
-
-      <div class="scene-grid world-grid">
-
-        <!-- AVATAR CENTRAL -->
-
-        <div class="avatar-stage world-avatar-stage">
-
-          <div class="world-halo"></div>
-
-          <div class="world-ring ring-one"></div>
-          <div class="world-ring ring-two"></div>
-
-          <div class="avatar-frame avatar-frame-large">
-
-            <div class="frame-topline">
-              <span>AVATAR SPOTTED</span>
-              <span>♡ 2027</span>
-            </div>
-
-            <img
-              class="avatar-image"
-              src="assets/avatar-reference.webp"
-              alt="Avatar de Roblox de cabello rubio y atuendo rosa y blanco"
-            >
-
-            <div class="frame-bottomline">
-              <span class="mini-online"></span>
-              EN SU ELEMENTO
-            </div>
-
-          </div>
-
-          <div class="bubble-note note-one">
-            ✿ bonita energía
-          </div>
-
-          <div class="bubble-note note-two">
-            +1000 de ternura
-          </div>
-
-          <div class="sparkle-cross cross-one">✧</div>
-          <div class="sparkle-cross cross-two">✦</div>
-
-        </div>
-
-
-        <!-- TEXTO ESCENA 2 -->
-
-        <div class="copy-block world-copy">
-
-          <p class="eyebrow">
-            <span class="eyebrow-line"></span>
-            NIVEL 01 · MUNDO DESBLOQUEADO
-          </p>
-
-          <p class="tiny-label">
-            MISIÓN DE
-            <span data-player-name>JUGADORA ESPECIAL</span>
-            · REPARTIR BUENA VIBRA
-          </p>
-
-          <h2 id="worldTitle">
-            ¡Mira quién<br>
-            llegó al <span class="gradient-text">servidor!</span>
-          </h2>
-
-          <p class="lead">
-            Tu avatar ya está aquí.
-            El mapa está lleno de aventuras, brillitos
-            y una cantidad sospechosa de cosas bonitas.
-          </p>
-
-          <div class="achievement-card glass-panel">
-
-            <div class="achievement-icon">🏆</div>
-
-            <div>
-              <strong>LOGRO DESBLOQUEADO</strong>
-              <span>
-                Hacer que este servidor sea más bonito
-                con solo aparecer.
-              </span>
-            </div>
-
-            <span class="achievement-check">✓</span>
-
-          </div>
-
-          <div class="button-row">
-
-            <button class="glass-button secondary-button" id="surpriseButton">
-              <span>✧</span> VER SORPRESA
-            </button>
-
-            <button class="glass-button primary-button" id="eventButton">
-              IR AL EVENTO
-              <span class="button-arrow">↗</span>
-            </button>
-
-          </div>
-
-          <p class="microcopy">
-            P.D. NO SE ACEPTAN QUEJAS POR EXCESO DE BRILLITOS.
-          </p>
-
-        </div>
-
-      </div>
-
-      <div class="scene-footer">
-        <span>02 / 03</span>
-        <span class="footer-track"><i style="width:66%"></i></span>
-        <span>EXPLORATION</span>
-      </div>
-
-    </section>
-
-
-    <!-- =================================== -->
-    <!-- ESCENA 3: AÑO NUEVO Y REGALO        -->
-    <!-- =================================== -->
-
-    <section class="scene final-scene" id="sceneFinal" aria-labelledby="finalTitle" aria-hidden="true">
-
-      <canvas class="firework-layer" id="fireworks" aria-hidden="true"></canvas>
-
-      <div class="final-content">
-
-        <p class="eyebrow centered">
-          <span class="eyebrow-line"></span>
-          EVENTO ESPECIAL DEL SERVIDOR
-          <span class="eyebrow-line"></span>
-        </p>
-
-        <div class="countdown-wrap" id="countdownWrap">
-          <span id="countdownNumber">3</span>
-        </div>
-
-        <p class="tiny-label centered" id="eventCaption">
-          PREPARANDO CONFETI…
-        </p>
-
-        <h2 id="finalTitle" class="final-title">
-          HAPPY NEW<br>
-          <span class="gradient-text">
-            YEAR <span data-year>2027</span>
-          </span>
-        </h2>
-
-        <p class="final-subtitle">
-          Que este nuevo año venga cargado de momentos bonitos,
-          risas y aventuras.
-        </p>
-
-
-        <div class="final-lower">
-
-          <!-- AVATAR FINAL -->
-
-          <div class="mini-avatar-card glass-panel">
-
-            <img
-              src="assets/avatar-reference.webp"
-              alt="Avatar de Roblox"
-              class="mini-avatar-image"
-            >
-
-            <div>
-              <strong>JUGADORA ESPECIAL</strong>
-              <span>Estado: lista para brillar ✨</span>
-            </div>
-
-          </div>
-
-
-          <!-- REGALO -->
-
-          <div class="gift-area">
-
-            <div class="gift-aura"></div>
-
-            <button
-              class="gift-button"
-              id="giftButton"
-              aria-label="Abrir regalo sorpresa"
-            >
-
-              <span class="gift-lid"></span>
-              <span class="gift-bow"></span>
-              <span class="gift-box"><i></i></span>
-
-              <span class="gift-spark gift-spark-one">✦</span>
-              <span class="gift-spark gift-spark-two">✧</span>
-
-            </button>
-
-            <span class="gift-caption">
-              TIENES UN REGALO PENDIENTE
-            </span>
-
-            <button class="glass-button gift-open-button" id="openGiftButton">
-              ♡ ABRIR MI REGALO
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="scene-footer">
-        <span>03 / 03</span>
-        <span class="footer-track"><i style="width:100%"></i></span>
-        <span>NEW YEAR EVENT</span>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- =================================== -->
-  <!-- MODAL: SORPRESA ESCENA 2            -->
-  <!-- =================================== -->
-
-  <div class="modal-backdrop" id="surpriseModal" aria-hidden="true">
-
-    <div
-      class="modal-card glass-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="surpriseTitle"
-    >
-
-      <button
-        class="modal-close"
-        data-close="surpriseModal"
-        aria-label="Cerrar"
-      >×</button>
-
-      <div class="modal-icon">🎀</div>
-
-      <p class="tiny-label centered">
-        RECOMPENSA SECRETA #01
-      </p>
-
-      <h3 id="surpriseTitle">
-        ¡Sorpresa desbloqueada!
-      </h3>
-
-      <p>
-        Te ganaste un pase VIP para seguir siendo tú:
-        un poquito caótica, muy divertida y con estilo de sobra.
-      </p>
-
-      <div class="reward-pill">
-        ✦ +999 puntos de ternura
-      </div>
-
-      <button
-        class="glass-button primary-button modal-action"
-        data-close="surpriseModal"
-      >
-        ME LO MEREZCO ♡
-      </button>
-
+      <div class="chip ai">✿ bonita energía</div>
+      <div class="chip bd">+1000 de ternura</div>
     </div>
-
-  </div>
-
-
-  <!-- =================================== -->
-  <!-- MODAL: REGALO FINAL                 -->
-  <!-- =================================== -->
-
-  <div class="modal-backdrop" id="giftModal" aria-hidden="true">
-
-    <div
-      class="modal-card message-card glass-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="giftTitle"
-    >
-
-      <button
-        class="modal-close"
-        data-close="giftModal"
-        aria-label="Cerrar"
-      >×</button>
-
-      <div class="message-sparkles">
-        ✧　♡　✦
-      </div>
-
-      <p class="tiny-label centered">
-        MENSAJE DESBLOQUEADO · SOLO PARA TI
-      </p>
-
-      <h3 id="giftTitle">
-        Un deseo para tu 2027
-      </h3>
-
-      <p class="message-body">
-        Espero que este año te regale muchísimas razones
-        para sonreír, nuevas aventuras, personas bonitas
-        y momentos que quieras guardar para siempre.
-        Que cumplas tus metas y que nunca te falten
-        las ganas de hacer lo que te hace feliz.
-      </p>
-
-      <p class="message-joke">
-        Y por favor, intenta no gastar todos tus Robux
-        el primer día… aunque sabemos que esa misión
-        está difícil. JAJA. ♡
-      </p>
-
-      <div class="message-signoff">
-        FELIZ AÑO NUEVO <span>♡</span>
-      </div>
-
-      <button
-        class="glass-button primary-button modal-action"
-        id="finishButton"
-      >
-        VOLVER A JUGAR ↻
-      </button>
-
+    <p class="aviso">Nivel 01 · Mundo desbloqueado</p>
+    <p class="kicker">Misión de <span>jugadora especial</span> · Repartir buena vibra</p>
+    <h1>¡Mira quién<br>llegó al <span>servidor!</span></h1>
+    <p class="desc">Tu avatar ya está aquí. El mapa está lleno de aventuras, brillitos y una cantidad sospechosa de cosas bonitas.</p>
+    <div class="logro">
+      <span class="copa">🏆</span>
+      <div><strong>LOGRO DESBLOQUEADO</strong>Hacer que este servidor sea más bonito con solo aparecer.</div>
+      <span class="ok">✓</span>
     </div>
+    <div class="botones">
+      <button class="btn" id="ver">✧ Ver sorpresa</button>
+      <!-- Cambia # por el enlace de tu evento -->
+      <a class="btn principal" href="#">Ir al evento ↗</a>
+    </div>
+    <!-- Cambia este mensaje por el tuyo -->
+    <div class="sorpresa" id="sorpresa" hidden>✨ ¡Feliz 2027! ✨<br>Que este año venga lleno de aventuras y cosas bonitas.</div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
 
-  </div>
+// Brillitos del fondo
+for (let i = 0; i < 28; i++) {
+  const b = document.createElement('span');
+  b.className = 'brillo';
+  b.setAttribute('aria-hidden', 'true');
+  b.textContent = ['✦', '✧', '♡', '·'][i % 4];
+  b.style.cssText = `left:${Math.random() * 95}%;top:${Math.random() * 95}%;font-size:${8 + Math.random() * 14}px;animation-delay:${-Math.random() * 4}s`;
+  document.body.appendChild(b);
+}
 
+$('entrar').addEventListener('click', () => {
+  $('inicio').hidden = true;
+  $('llegada').hidden = false;
+  window.scrollTo(0, 0);
+});
 
-  <!-- NOTIFICACIONES -->
-
-  <div
-    class="toast"
-    id="toast"
-    role="status"
-    aria-live="polite"
-  ></div>
-
-
-  <!-- =================================== -->
-  <!-- JAVASCRIPT PRINCIPAL                -->
-  <!-- =================================== -->
-
-  <script src="script.js?v=20261231fix2"></script>
-
-  <!-- INTEGRACIÓN DEL AVATAR              -->
-
-  <script src="avatar.js"></script>
-
+$('ver').addEventListener('click', () => {
+  $('sorpresa').hidden = false;
+  $('sorpresa').scrollIntoView({ block: 'center' });
+});
+</script>
 </body>
 </html>
