@@ -5,8 +5,7 @@ const CONFIG = {
   playerName: 'jugadora especial',
   year: '2027',
   musicVolume: 0.09,        // Música de fondo: 9 %
-  fireworksVolume: 0.12,    // Efectos del video: volumen suave, 12 %
-  musicDuckVolume: 0.055    // Baja un poco la música para que se oigan los estallidos
+  fireworksVolume: 0.11     // Audio de fuegos: 11 %, bajo y claro
 };
 
 const scenes = [
@@ -69,7 +68,7 @@ fireworksAudio.addEventListener('ended', () => {
 });
 
 function playFireworksAudio() {
-  if (activeMusic && !activeMusic.paused) fadeAudio(activeMusic, CONFIG.musicDuckVolume, 450);
+  if (activeMusic && !activeMusic.paused) fadeAudio(activeMusic, 0.072, 500);
   fireworksAudio.currentTime = 0;
   fireworksAudio.volume = CONFIG.fireworksVolume;
   fireworksAudio.play().catch(() => {
@@ -78,18 +77,17 @@ function playFireworksAudio() {
   });
 }
 
-// Desbloquea el segundo audio durante el primer toque en móviles.
+// Desbloquea el audio de fuegos durante el primer toque en móviles.
 function primeFireworksAudio() {
-  const originalVolume = CONFIG.fireworksVolume;
   fireworksAudio.volume = 0;
   const priming = fireworksAudio.play();
   if (priming && typeof priming.then === 'function') {
     priming.then(() => {
       fireworksAudio.pause();
       fireworksAudio.currentTime = 0;
-      fireworksAudio.volume = originalVolume;
+      fireworksAudio.volume = CONFIG.fireworksVolume;
     }).catch(() => {
-      fireworksAudio.volume = originalVolume;
+      fireworksAudio.volume = CONFIG.fireworksVolume;
     });
   }
 }
@@ -165,8 +163,7 @@ let canvasDpr = 1;
 let rockets = [];
 let particles = [];
 let fireworksFrame = 0;
-let fireworksCueTimers = [];
-let ambientFireworksShowTimer = null;
+let fireworksShowTimer = null;
 let fireworksActive = false;
 let lastFireworkTime = 0;
 const fireworkPalette = [
@@ -210,8 +207,7 @@ function launchRocket() {
 }
 
 function explodeRocket(rocket) {
-  const ambientMode = activeScene !== 2;
-  const count = (ambientMode ? 34 : 76) + Math.floor(Math.random() * (ambientMode ? 18 : 52));
+  const count = 76 + Math.floor(Math.random() * 52);
   const rotation = Math.random() * Math.PI * 2;
   const isWillow = Math.random() > 0.72;
   for (let i = 0; i < count; i += 1) {
@@ -239,7 +235,7 @@ function explodeRocket(rocket) {
       life: 20 + Math.random() * 16,
       maxLife: 36,
       size: 1.2 + Math.random() * 1.5,
-      gravity: 0.008,
+            gravity: 0.008,
       drag: 0.96,
       palette: { main: '#ffffff', glow: '#fff4e6' },
       twinkle: false
@@ -326,7 +322,7 @@ function animateFireworks(now) {
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
 
-  if (rockets.length || particles.length || ambientFireworksShowTimer) {
+  if (rockets.length || particles.length || fireworksShowTimer) {
     fireworksFrame = requestAnimationFrame(animateFireworks);
   } else {
     fireworksActive = false;
@@ -334,35 +330,17 @@ function animateFireworks(now) {
   }
 }
 
-function startAmbientFireworksShow() {
-  if (ambientFireworksShowTimer || activeScene === 2) return;
-  if (fireworksCanvas) fireworksCanvas.style.opacity = '0.62';
-  launchRocket();
-  ambientFireworksShowTimer = window.setInterval(() => {
-    if (activeScene === 2) {
-      window.clearInterval(ambientFireworksShowTimer);
-      ambientFireworksShowTimer = null;
-      return;
-    }
-    launchRocket();
-  }, 2400);
-}
-
-// Golpes detectados en el audio extraído del video (segundos desde el inicio).
-// Cada estallido visual se dispara en el mismo momento que el "pum" del sonido.
+// Puntos de impacto medidos en el audio extraído del video (segundos).
+// Cada explosión visual cae sobre uno de los "pum" del sonido.
 const fireworkImpactCues = [0.22, 0.70, 2.10, 3.74, 4.43, 5.52, 6.01, 6.33, 7.14, 7.61];
 const fireworkImpactPositions = [
-  { x: 0.19, y: 0.28 },
-  { x: 0.76, y: 0.23 },
-  { x: 0.49, y: 0.19 },
-  { x: 0.25, y: 0.35 },
-  { x: 0.72, y: 0.34 },
-  { x: 0.42, y: 0.25 },
-  { x: 0.84, y: 0.30 },
-  { x: 0.16, y: 0.22 },
-  { x: 0.60, y: 0.18 },
-  { x: 0.36, y: 0.32 }
+  { x: 0.19, y: 0.28 }, { x: 0.76, y: 0.23 },
+  { x: 0.49, y: 0.19 }, { x: 0.25, y: 0.35 },
+  { x: 0.72, y: 0.34 }, { x: 0.42, y: 0.25 },
+  { x: 0.84, y: 0.30 }, { x: 0.16, y: 0.22 },
+  { x: 0.60, y: 0.18 }, { x: 0.36, y: 0.32 }
 ];
+let fireworksCueTimers = [];
 
 function clearFireworkImpactCues() {
   fireworksCueTimers.forEach((timer) => window.clearTimeout(timer));
@@ -370,24 +348,22 @@ function clearFireworkImpactCues() {
 }
 
 function startFireworksShow() {
-  if (ambientFireworksShowTimer) {
-    window.clearInterval(ambientFireworksShowTimer);
-    ambientFireworksShowTimer = null;
-  }
   clearFireworkImpactCues();
-  if (fireworksCanvas) fireworksCanvas.style.opacity = '1';
+  if (fireworksShowTimer) {
+    window.clearInterval(fireworksShowTimer);
+    fireworksShowTimer = null;
+  }
   if (!canvasWidth || !canvasHeight) resizeFireworksCanvas();
 
   fireworkImpactCues.forEach((time, index) => {
     const timer = window.setTimeout(() => {
       if (activeScene !== 2) return;
       const position = fireworkImpactPositions[index];
-      const burst = {
+      explodeRocket({
         x: canvasWidth * position.x,
         y: canvasHeight * position.y,
         palette: fireworkPalette[index % fireworkPalette.length]
-      };
-      explodeRocket(burst);
+      });
       if (!fireworksActive) startFireworksAnimation();
     }, time * 1000);
     fireworksCueTimers.push(timer);
@@ -397,10 +373,6 @@ function startFireworksShow() {
 window.addEventListener('resize', resizeFireworksCanvas, { passive: true });
 
 function startFinalSequence() {
-  if (ambientFireworksShowTimer) {
-    window.clearInterval(ambientFireworksShowTimer);
-    ambientFireworksShowTimer = null;
-  }
   const counter = document.getElementById('countdownWrap');
   const number = document.getElementById('countdownNumber');
   const caption = document.getElementById('eventCaption');
@@ -429,7 +401,7 @@ function startFinalSequence() {
 
 function createSparkles() {
   const field = document.getElementById('sparkleField');
-  const symbols = ['✧', '·', '✦', '✧'];
+  const symbols = ['✧', '·', '✦', '♡'];
   for (let i = 0; i < 34; i += 1) {
     const item = document.createElement('span');
     item.className = 'sparkle';
@@ -452,7 +424,6 @@ document.querySelectorAll('[data-year]').forEach((node) => {
 });
 
 resizeFireworksCanvas();
-startAmbientFireworksShow();
 
 document.getElementById('playButton').addEventListener('click', () => {
   startBackgroundMusic();
@@ -467,19 +438,15 @@ document.getElementById('eventButton').addEventListener('click', () => goToScene
 document.getElementById('giftButton').addEventListener('click', () => {
   document.getElementById('giftButton').classList.add('gift-opening');
   playTone(420, 0.16, 'triangle', 0.04);
-  playFireworksAudio();
-  startFireworksShow();
   window.setTimeout(() => openModal('giftModal'), 420);
 });
 document.getElementById('openGiftButton').addEventListener('click', () => {
   document.getElementById('giftButton').classList.add('gift-opening');
-  playFireworksAudio();
-  startFireworksShow();
   window.setTimeout(() => openModal('giftModal'), 350);
 });
 document.getElementById('finishButton').addEventListener('click', () => {
   closeModal('giftModal');
-  showToast('Misión completada. ¡Feliz Año Nuevo! ✦');
+  showToast('Misión completada. ¡Feliz Año Nuevo! ♡');
   window.setTimeout(() => {
     scenes.forEach((scene, index) => {
       scene.classList.remove('scene-active', 'scene-leaving');
@@ -489,117 +456,6 @@ document.getElementById('finishButton').addEventListener('click', () => {
     scenes[0].classList.add('scene-active');
     activeScene = 0;
     clearFireworkImpactCues();
-    if (fireworksCanvas) fireworksCanvas.style.opacity = '0.62';
-    startAmbientFireworksShow();
-  }, 250);
-});
-
-document.querySelectorAll('[data-close]').forEach((button) => {
-  button.addEventListener('click', () => closeModal(button.dataset.close));
-});
-document.querySelectorAll('.modal-backdrop').forEach((modal) => {
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) closeModal(modal.id);
-  });
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') document.querySelectorAll('.modal-open').forEach((modal) => closeModal(modal.id));
-});
-
-createSparkles();
-    window.clearInterval(ambientFireworksShowTimer);
-    ambientFireworksShowTimer = null;
-  }
-  const counter = document.getElementById('countdownWrap');
-  const number = document.getElementById('countdownNumber');
-  const caption = document.getElementById('eventCaption');
-  let count = 3;
-  counter.classList.remove('countdown-hidden');
-  number.textContent = count;
-  caption.textContent = 'PREPARANDO CONFETI…';
-
-  const tick = () => {
-    if (count > 1) {
-      count -= 1;
-      number.textContent = count;
-      playTone(500 + count * 100, 0.1, 'sine', 0.04);
-      window.setTimeout(tick, 850);
-    } else {
-      number.textContent = '✦';
-      caption.textContent = '¡EVENTO INICIADO!';
-      playTone(880, 0.22, 'triangle', 0.05);
-      window.setTimeout(() => counter.classList.add('countdown-hidden'), 650);
-      playFireworksAudio();
-      startFireworksShow();
-    }
-  };
-  window.setTimeout(tick, 850);
-}
-
-function createSparkles() {
-  const field = document.getElementById('sparkleField');
-  const symbols = ['✧', '·', '✦', '✧'];
-  for (let i = 0; i < 34; i += 1) {
-    const item = document.createElement('span');
-    item.className = 'sparkle';
-    item.textContent = symbols[i % symbols.length];
-    item.style.left = `${Math.random() * 100}%`;
-    item.style.top = `${Math.random() * 100}%`;
-    item.style.fontSize = `${7 + Math.random() * 13}px`;
-    item.style.animationDelay = `${Math.random() * -5}s`;
-    item.style.animationDuration = `${2.5 + Math.random() * 4}s`;
-    field.appendChild(item);
-  }
-}
-
-// Personalización ligera del nombre mostrado en textos de la experiencia.
-document.querySelectorAll('[data-player-name]').forEach((node) => {
-  node.textContent = CONFIG.playerName;
-});
-document.querySelectorAll('[data-year]').forEach((node) => {
-  node.textContent = CONFIG.year;
-});
-
-resizeFireworksCanvas();
-startAmbientFireworksShow();
-
-document.getElementById('playButton').addEventListener('click', () => {
-  startBackgroundMusic();
-  primeFireworksAudio();
-  playTone(560, 0.08, 'triangle', 0.05);
-  showToast('Cargando mundo… ¡no cierres el servidor!');
-  window.setTimeout(() => goToScene(1), 650);
-});
-
-document.getElementById('surpriseButton').addEventListener('click', () => openModal('surpriseModal'));
-document.getElementById('eventButton').addEventListener('click', () => goToScene(2));
-document.getElementById('giftButton').addEventListener('click', () => {
-  document.getElementById('giftButton').classList.add('gift-opening');
-  playTone(420, 0.16, 'triangle', 0.04);
-  playFireworksAudio();
-  startFireworksShow();
-  window.setTimeout(() => openModal('giftModal'), 420);
-});
-document.getElementById('openGiftButton').addEventListener('click', () => {
-  document.getElementById('giftButton').classList.add('gift-opening');
-  playFireworksAudio();
-  startFireworksShow();
-  window.setTimeout(() => openModal('giftModal'), 350);
-});
-document.getElementById('finishButton').addEventListener('click', () => {
-  closeModal('giftModal');
-  showToast('Misión completada. ¡Feliz Año Nuevo! ✦');
-  window.setTimeout(() => {
-    scenes.forEach((scene, index) => {
-      scene.classList.remove('scene-active', 'scene-leaving');
-      scene.style.display = index === 0 ? 'flex' : 'none';
-      scene.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
-    });
-    scenes[0].classList.add('scene-active');
-    activeScene = 0;
-    clearFireworkImpactCues();
-    if (fireworksCanvas) fireworksCanvas.style.opacity = '0.62';
-    startAmbientFireworksShow();
   }, 250);
 });
 
